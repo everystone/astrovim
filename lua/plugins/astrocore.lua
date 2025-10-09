@@ -29,13 +29,18 @@ return {
       -- see `:h vim.filetype.add` for usage
       extension = {
         foo = "fooscript",
+        script = "lua",
+        gui_script = "lua",
       },
       filename = {
         [".foorc"] = "fooscript",
+        [".script"] = "lua",
+        [".gui_script"] = "lua",
       },
       pattern = {
         [".*/etc/foo/.*"] = "fooscript",
       },
+
     },
     -- vim options can be configured here
     options = {

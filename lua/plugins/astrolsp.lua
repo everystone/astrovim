@@ -1,4 +1,3 @@
-if true then return {} end -- WARN: REMOVE THIS LINE TO ACTIVATE THIS FILE
 
 -- AstroLSP allows you to customize the features in AstroNvim's LSP configuration engine
 -- Configuration documentation can be found with `:h astrolsp`
@@ -45,6 +44,15 @@ return {
     ---@diagnostic disable: missing-fields
     config = {
       -- clangd = { capabilities = { offsetEncoding = "utf-8" } },
+      lua_ls = {
+          root_dir = require("lspconfig.util").root_pattern(".git"),
+          filetypes = { "lua", "script", "gui_script" },
+        },
+      omnisharp = {
+          root_dir = require("lspconfig.util").root_pattern(".csproj", ".sln", ".git"),
+          filetypes = { "xaml", "xaml.cs", "cs" },
+          cmd = { "omnisharp"}
+      }
     },
     -- customize how language servers are attached
     handlers = {

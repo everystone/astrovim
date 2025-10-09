@@ -25,3 +25,11 @@ end
 
 require "lazy_setup"
 require "polish"
+
+vim.filetype.add({
+  extension = {
+  script = "lua",
+  gui_script = "lua",
+  },
+})
+
