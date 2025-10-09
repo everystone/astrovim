@@ -4,6 +4,20 @@
 -- NOTE: We highly recommend setting up the Lua Language Server (`:LspInstall lua_ls`)
 --       as this provides autocomplete and documentation while editing
 
+local function get_root_dir(fname)
+  local path = vim.fs.dirname(fname)
+
+  local project = vim.fs.find(function(name, _path)
+    return name:match(".*%.csproj$") or name:match(".*%.sln$")
+  end, { upward = true, path = path, type = "file" })[1]
+
+  if project then
+    return vim.fs.dirname(project)
+  end
+
+  return nil
+end
+
 ---@type LazySpec
 return {
   "AstroNvim/astrolsp",
@@ -39,6 +53,7 @@ return {
     -- enable servers that you already have installed without mason
     servers = {
       -- "pyright"
+      "omnisharp"
     },
     -- customize language server configuration options passed to `lspconfig`
     ---@diagnostic disable: missing-fields
@@ -49,9 +64,11 @@ return {
           filetypes = { "lua", "script", "gui_script" },
         },
       omnisharp = {
-          root_dir = require("lspconfig.util").root_pattern(".csproj", ".sln", ".git"),
+          -- root_dir = require("lspconfig.util").root_pattern(".csproj"),
+         root_dir = get_root_dir,
           filetypes = { "xaml", "xaml.cs", "cs" },
-          cmd = { "omnisharp"}
+          -- cmd = { "C:\\Users\\ehk\\AppData\\Local\\nvim-data\\mason\\bin\\OmniSharp.cmd"},
+          cmd = {"C:/Users/ehk/AppData/Local/nvim-data/mason/packages/omnisharp/libexec/OmniSharp.exe"}
       }
     },
     -- customize how language servers are attached
